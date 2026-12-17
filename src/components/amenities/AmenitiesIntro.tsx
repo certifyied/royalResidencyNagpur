@@ -42,7 +42,7 @@ const EXPERIENCES: ExperienceItem[] = [
     headline: "AC Deluxe & Imperial Suites",
     description:
       "Crisp linens, climate-controlled comfort, work desks, and modern en-suite bathrooms designed for deep, restorative sleep.",
-    image: HOTEL_ASSETS.rooms.deluxeBed,
+    image: HOTEL_ASSETS.rooms.executiveBedFront,
     perk: "Climate Controlled Comfort",
     icon: Bed,
   },
@@ -62,7 +62,7 @@ const EXPERIENCES: ExperienceItem[] = [
     headline: "Grand Banquets & 24/7 Reception",
     description:
       "Versatile banquet halls for 50 to 250+ guests, open-air terrace gatherings, elevator access, and attentive personal care.",
-    image: HOTEL_ASSETS.interior.lobbyLounge,
+    image: HOTEL_ASSETS.banquet.conferenceHallWide,
     perk: "Events & 24/7 Desk",
     icon: ShieldCheck,
   },
@@ -279,7 +279,7 @@ export default function AmenitiesIntro() {
                 href="#rooms"
                 className="w-full sm:w-auto px-6 py-3 bg-white hover:bg-neutral-50 border border-[#D5CEC2] text-neutral-800 text-xs uppercase tracking-widest font-bold rounded-xl transition flex items-center justify-center gap-2"
               >
-                <span>View All 5 Rooms</span>
+                <span>View All Rooms</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#1B4332]" />
               </a>
             </div>

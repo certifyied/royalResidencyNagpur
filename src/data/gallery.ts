@@ -47,7 +47,7 @@ export const HOTEL_GALLERY: GalleryItem[] = [
     category: "banquet",
     categoryLabel: "Banquet & Events",
     year: 2026,
-    src: "/assets/ashoka/events/2026/eh2a0900.jpg",
+    src: "/assets/ashoka/events/2026/banquet-red-carpet-setup.jpg",
     featured: true,
   },
   {
@@ -87,7 +87,7 @@ export const HOTEL_GALLERY: GalleryItem[] = [
     category: "weddings",
     categoryLabel: "Weddings & Receptions",
     year: 2026,
-    src: "/assets/ashoka/events/2026/eh2a0018.jpg",
+    src: "/assets/ashoka/events/2026/mandap.jpg",
   },
 
   // 2025 - Celebrations

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -9,18 +10,17 @@ import {
   Maximize2,
   Check,
   ArrowRight,
-  ShieldCheck,
   Snowflake,
   Wifi,
   Sparkles,
   Phone,
   Droplets,
-  Building,
 } from "lucide-react";
+
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BookingModal from "@/components/booking/BookingModal";
-import { HOTEL_ROOMS, EXTRA_PERSON_RATE, TAX_PERCENTAGE } from "@/data/rooms";
+import { HOTEL_ROOMS, EXTRA_MATTRESS_RATE, EXTRA_MATTRESS_WITH_BED_RATE, TAX_PERCENTAGE } from "@/data/rooms";
 
 export default function RoomsIndexView() {
   const [selectedFilter, setSelectedFilter] = useState<"all" | "ac" | "non-ac" | "suites">("all");
@@ -54,6 +54,7 @@ export default function RoomsIndexView() {
             priority
           />
         </div>
+
         <div className="absolute inset-0 bg-gradient-to-b from-[#14231E]/90 via-[#14231E]/80 to-[#14231E] z-1" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -75,10 +76,12 @@ export default function RoomsIndexView() {
               <Snowflake className="w-4 h-4 text-[#C5A880]" />
               <span>Whisper-Quiet Split A/C</span>
             </div>
+
             <div className="flex items-center gap-2 bg-white/5 backdrop-blur-xs px-3.5 py-1.5 rounded-full border border-white/10">
               <Droplets className="w-4 h-4 text-[#C5A880]" />
               <span>24/7 Continuous Hot Water</span>
             </div>
+
             <div className="flex items-center gap-2 bg-white/5 backdrop-blur-xs px-3.5 py-1.5 rounded-full border border-white/10">
               <Wifi className="w-4 h-4 text-[#C5A880]" />
               <span>Complimentary High-Speed Wi-Fi</span>
@@ -90,7 +93,8 @@ export default function RoomsIndexView() {
       {/* Main Rooms Section */}
       <main className="grow py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Filter Pills & Rate Guarantee Note */}
+
+          {/* Filter Pills & Tariff Note */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-[#E8E2D8]">
             <div className="flex flex-wrap items-center gap-2">
               {[
@@ -114,7 +118,7 @@ export default function RoomsIndexView() {
             </div>
 
             <div className="text-xs text-neutral-500 font-mono">
-              Direct Booking Guarantee · Extra Person: ₹{EXTRA_PERSON_RATE}
+              Direct Booking Guarantee · Best Available Tariffs
             </div>
           </div>
 
@@ -135,6 +139,7 @@ export default function RoomsIndexView() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
                     />
+
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
                     <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
@@ -154,10 +159,14 @@ export default function RoomsIndexView() {
                       <span className="text-[10px] text-neutral-500 uppercase tracking-wider block font-semibold">
                         Direct Rate
                       </span>
+
                       <span className="text-base font-bold text-[#1B4332] font-mono">
                         ₹{room.rate.toLocaleString("en-IN")}
                       </span>
-                      <span className="text-[10px] text-neutral-500 block">/ night + GST</span>
+
+                      <span className="text-[10px] text-neutral-500 block">
+                        / night + GST
+                      </span>
                     </div>
                   </div>
 
@@ -166,6 +175,7 @@ export default function RoomsIndexView() {
                     <h3 className="font-editorial text-2xl font-bold text-neutral-900 group-hover:text-[#1B4332] transition-colors">
                       {room.name}
                     </h3>
+
                     <p className="mt-1 text-xs text-neutral-600 font-medium">
                       {room.tagline}
                     </p>
@@ -175,10 +185,12 @@ export default function RoomsIndexView() {
                         <Bed className="w-3.5 h-3.5 text-[#C5A880]" />
                         <span>{room.bedType}</span>
                       </div>
+
                       <div className="flex items-center gap-1.5">
                         <Users className="w-3.5 h-3.5 text-[#C5A880]" />
                         <span>Up to {room.capacity.maxGuests} Guests</span>
                       </div>
+
                       <div className="flex items-center gap-1.5 col-span-2">
                         <Maximize2 className="w-3.5 h-3.5 text-[#C5A880]" />
                         <span>{room.size}</span>
@@ -205,6 +217,7 @@ export default function RoomsIndexView() {
                   >
                     Book Room
                   </button>
+
                   <Link
                     href={`/rooms/${room.slug}`}
                     className="px-4 py-3 rounded-full bg-[#FAF8F5] hover:bg-[#EDE7DC] border border-[#E5DFD5] text-neutral-700 text-xs font-semibold transition text-center inline-flex items-center gap-1"
@@ -217,12 +230,50 @@ export default function RoomsIndexView() {
             ))}
           </div>
 
+          {/* Additional Charges */}
+          <section className="mt-12 bg-white rounded-2xl p-6 sm:p-8 border border-[#E8E2D8] shadow-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div>
+                <span className="text-xs uppercase tracking-widest text-[#B89258] font-bold">
+                  Additional Charges
+                </span>
+                <h2 className="text-xl font-bold font-editorial text-neutral-900 mt-1">
+                  Optional Bedding
+                </h2>
+                <p className="text-xs text-neutral-500 mt-1">
+                  Applicable when requested, subject to availability.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:min-w-[420px]">
+                <div className="rounded-xl bg-[#FAF8F5] border border-[#EDE7DC] p-4">
+                  <p className="text-xs text-neutral-500">Extra Mattress</p>
+                  <p className="text-xl font-bold text-[#1B4332] mt-1">
+                    ₹{EXTRA_MATTRESS_RATE.toLocaleString("en-IN")}
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-[#FAF8F5] border border-[#EDE7DC] p-4">
+                  <p className="text-xs text-neutral-500">Extra Mattress with Bed</p>
+                  <p className="text-xl font-bold text-[#1B4332] mt-1">
+                    ₹{EXTRA_MATTRESS_WITH_BED_RATE.toLocaleString("en-IN")}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-[10px] text-neutral-500 mt-5 pt-4 border-t border-[#E8E2D8]">
+              An additional {TAX_PERCENTAGE}% GST is applicable as per hotel policy.
+            </p>
+          </section>
+
           {/* Room Comparison Table */}
           <section className="mt-20 bg-white rounded-3xl p-6 sm:p-10 border border-[#E8E2D8] shadow-xs">
             <div className="max-w-2xl">
               <span className="text-xs uppercase tracking-widest text-[#B89258] font-bold">
                 Transparent Comparison
               </span>
+
               <h2 className="text-2xl sm:text-3xl font-bold font-editorial text-neutral-900 mt-1">
                 Room Features at a Glance
               </h2>
@@ -240,16 +291,22 @@ export default function RoomsIndexView() {
                     <th className="py-3 px-4 font-bold text-neutral-800">Tariff (INR)</th>
                   </tr>
                 </thead>
+
                 <tbody className="divide-y divide-[#E8E2D8]">
                   {HOTEL_ROOMS.map((r) => (
                     <tr key={r.slug} className="hover:bg-[#FAF8F5]/80 transition">
                       <td className="py-3.5 px-4 font-bold text-neutral-900">
-                        <Link href={`/rooms/${r.slug}`} className="hover:text-[#1B4332] underline-offset-2 hover:underline">
+                        <Link
+                          href={`/rooms/${r.slug}`}
+                          className="hover:text-[#1B4332] underline-offset-2 hover:underline"
+                        >
                           {r.name}
                         </Link>
                       </td>
+
                       <td className="py-3.5 px-4 text-neutral-600">{r.bedType}</td>
                       <td className="py-3.5 px-4 text-neutral-600">{r.size}</td>
+
                       <td className="py-3.5 px-4">
                         {r.airConditioned ? (
                           <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
@@ -259,7 +316,11 @@ export default function RoomsIndexView() {
                           <span className="text-neutral-500">Ceiling Fan</span>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-neutral-600">{r.capacity.maxGuests} Adults</td>
+
+                      <td className="py-3.5 px-4 text-neutral-600">
+                        {r.capacity.maxGuests} Adults
+                      </td>
+
                       <td className="py-3.5 px-4 font-mono font-bold text-[#1B4332]">
                         ₹{r.rate.toLocaleString("en-IN")}
                       </td>
@@ -273,11 +334,15 @@ export default function RoomsIndexView() {
           {/* Need Assistance Bar */}
           <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#FAF8F5] border border-[#E5DFD5] flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <h3 className="font-bold text-neutral-900 text-base sm:text-lg">Need Assistance or Group Bookings?</h3>
+              <h3 className="font-bold text-neutral-900 text-base sm:text-lg">
+                Need Assistance or Group Bookings?
+              </h3>
+
               <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">
                 Traveling with wedding guests or corporate delegations? Contact our front desk directly for bulk tariffs.
               </p>
             </div>
+
             <div className="flex items-center gap-3 shrink-0">
               <a
                 href="tel:+918734863628"

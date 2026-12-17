@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -30,7 +31,15 @@ import {
   Utensils,
   Croissant,
 } from "lucide-react";
-import { RoomType, HOTEL_ROOMS, EXTRA_PERSON_RATE } from "@/data/rooms";
+
+import {
+  RoomType,
+  HOTEL_ROOMS,
+  EXTRA_MATTRESS_RATE,
+  EXTRA_MATTRESS_WITH_BED_RATE,
+  TAX_PERCENTAGE,
+} from "@/data/rooms";
+
 import RoomGallery from "./RoomGallery";
 import BookingModal from "@/components/booking/BookingModal";
 import Navbar from "@/components/layout/Navbar";
@@ -65,7 +74,6 @@ const amenityIconMap: Record<string, React.ReactNode> = {
 export default function RoomDetailView({ room }: RoomDetailViewProps) {
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
 
-  // Other rooms recommendation
   const otherRooms = HOTEL_ROOMS.filter((r) => r.slug !== room.slug);
 
   return (
@@ -82,6 +90,7 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
             className="object-cover brightness-75"
             priority
           />
+
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 w-full text-white">
@@ -90,11 +99,15 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
               <Link href="/" className="hover:text-white transition">
                 Home
               </Link>
+
               <ChevronRight className="w-3.5 h-3.5" />
+
               <Link href="/#rooms" className="hover:text-white transition">
                 Accommodations
               </Link>
+
               <ChevronRight className="w-3.5 h-3.5" />
+
               <span className="text-white/80">{room.name}</span>
             </div>
 
@@ -103,9 +116,11 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                 <span className="text-xs uppercase tracking-[0.25em] text-emerald-300 font-bold">
                   {room.view}
                 </span>
+
                 <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-editorial tracking-tight text-white leading-tight">
                   {room.name}
                 </h1>
+
                 <p className="text-sm sm:text-base text-neutral-200 font-medium leading-relaxed">
                   {room.tagline}
                 </p>
@@ -117,13 +132,20 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                   <span className="text-[11px] uppercase tracking-wider text-neutral-300 block">
                     Direct Booking Rate
                   </span>
+
                   <div className="flex items-baseline gap-1.5 mt-0.5">
                     <span className="text-2xl sm:text-3xl font-bold font-mono text-[#C5A880]">
                       ₹{room.rate.toLocaleString("en-IN")}
                     </span>
-                    <span className="text-xs text-neutral-300">/ night</span>
+
+                    <span className="text-xs text-neutral-300">
+                      / night
+                    </span>
                   </div>
-                  <span className="text-[10px] text-neutral-400 block">+ 12% GST as applicable</span>
+
+                  <span className="text-[10px] text-neutral-400 block">
+                    + {TAX_PERCENTAGE}% GST as applicable
+                  </span>
                 </div>
 
                 <button
@@ -146,7 +168,10 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                   <Bed className="w-3.5 h-3.5 text-emerald-800" />
                   <span>Bed Type</span>
                 </span>
-                <p className="text-sm font-semibold text-neutral-900">{room.bedType}</p>
+
+                <p className="text-sm font-semibold text-neutral-900">
+                  {room.bedType}
+                </p>
               </div>
 
               <div className="space-y-1">
@@ -154,6 +179,7 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                   <Users className="w-3.5 h-3.5 text-emerald-800" />
                   <span>Occupancy</span>
                 </span>
+
                 <p className="text-sm font-semibold text-neutral-900">
                   {room.capacity.baseGuests} Guests (Max {room.capacity.maxGuests})
                 </p>
@@ -164,7 +190,10 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                   <Maximize2 className="w-3.5 h-3.5 text-emerald-800" />
                   <span>Room Area</span>
                 </span>
-                <p className="text-sm font-semibold text-neutral-900">{room.size}</p>
+
+                <p className="text-sm font-semibold text-neutral-900">
+                  {room.size}
+                </p>
               </div>
 
               <div className="space-y-1">
@@ -172,7 +201,10 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                   <Compass className="w-3.5 h-3.5 text-emerald-800" />
                   <span>Window Outlook</span>
                 </span>
-                <p className="text-sm font-semibold text-neutral-900">{room.view}</p>
+
+                <p className="text-sm font-semibold text-neutral-900">
+                  {room.view}
+                </p>
               </div>
 
               <div className="col-span-2 sm:col-span-4 lg:col-span-1 space-y-1">
@@ -180,7 +212,10 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                   <Bath className="w-3.5 h-3.5 text-emerald-800" />
                   <span>En-Suite Bath</span>
                 </span>
-                <p className="text-sm font-semibold text-neutral-900 truncate">{room.bathroom}</p>
+
+                <p className="text-sm font-semibold text-neutral-900 truncate">
+                  {room.bathroom}
+                </p>
               </div>
             </div>
           </div>
@@ -189,7 +224,6 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
         {/* Main Content & Gallery */}
         <section className="py-16 lg:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-            {/* Gallery with Lightbox */}
             <RoomGallery images={room.gallery} roomName={room.name} />
 
             {/* Editorial Description & Highlights */}
@@ -199,9 +233,11 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                   <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">
                     Editorial Overview
                   </span>
+
                   <h2 className="text-2xl sm:text-4xl font-light font-editorial text-neutral-900 leading-snug">
                     Thoughtfully crafted for calm, unhurried stays by the palm groves.
                   </h2>
+
                   <p className="text-base sm:text-lg text-neutral-700 font-light leading-relaxed">
                     {room.fullDescription}
                   </p>
@@ -212,6 +248,7 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                   <h3 className="text-lg font-bold font-editorial text-neutral-900">
                     Room Highlights & Character
                   </h3>
+
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-neutral-700 font-light">
                     {room.highlights.map((highlight, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
@@ -227,6 +264,7 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                   <h3 className="text-xl font-bold font-editorial text-neutral-900">
                     In-Room Amenities
                   </h3>
+
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     {room.amenities.map((item, idx) => (
                       <div
@@ -234,9 +272,14 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                         className="p-4 rounded-2xl bg-white border border-[#E5DFD5] flex items-center gap-3 shadow-xs"
                       >
                         <div className="text-emerald-800">
-                          {amenityIconMap[item.icon] || <Sparkles className="w-5 h-5" />}
+                          {amenityIconMap[item.icon] || (
+                            <Sparkles className="w-5 h-5" />
+                          )}
                         </div>
-                        <span className="text-xs font-medium text-neutral-800">{item.name}</span>
+
+                        <span className="text-xs font-medium text-neutral-800">
+                          {item.name}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -250,37 +293,61 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                     <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">
                       Rate Summary
                     </span>
+
                     <div className="flex items-baseline gap-2 mt-1">
                       <span className="text-3xl font-bold font-mono text-[#1B4332]">
                         ₹{room.rate.toLocaleString("en-IN")}
                       </span>
-                      <span className="text-xs text-neutral-500">/ night</span>
+
+                      <span className="text-xs text-neutral-500">
+                        / night
+                      </span>
                     </div>
+
                     <span className="text-[11px] text-neutral-400 block mt-0.5">
-                      + 12% GST as applicable
+                      + {TAX_PERCENTAGE}% GST as applicable
                     </span>
                   </div>
 
                   <div className="space-y-3 text-xs text-neutral-600">
                     <div className="flex justify-between py-1 border-b border-neutral-100">
                       <span>Base Occupancy</span>
+
                       <span className="font-semibold text-neutral-900">
                         {room.capacity.baseGuests} Guests
                       </span>
                     </div>
+
                     <div className="flex justify-between py-1 border-b border-neutral-100">
-                      <span>Extra Person Fee</span>
+                      <span>Extra Mattress</span>
+
                       <span className="font-semibold text-neutral-900">
-                        ₹{EXTRA_PERSON_RATE} / night
+                        ₹{EXTRA_MATTRESS_RATE.toLocaleString("en-IN")}
                       </span>
                     </div>
+
+                    <div className="flex justify-between py-1 border-b border-neutral-100">
+                      <span>Extra Mattress with Bed</span>
+
+                      <span className="font-semibold text-neutral-900">
+                        ₹{EXTRA_MATTRESS_WITH_BED_RATE.toLocaleString("en-IN")}
+                      </span>
+                    </div>
+
                     <div className="flex justify-between py-1 border-b border-neutral-100">
                       <span>Check-In / Check-Out</span>
-                      <span className="font-semibold text-neutral-900">2:00 PM / 11:00 AM</span>
+
+                      <span className="font-semibold text-neutral-900">
+                        2:00 PM / 11:00 AM
+                      </span>
                     </div>
+
                     <div className="flex justify-between py-1 border-b border-neutral-100">
                       <span>Cancellation Policy</span>
-                      <span className="font-semibold text-emerald-800">Free before 48h</span>
+
+                      <span className="font-semibold text-emerald-800">
+                        Free before 48h
+                      </span>
                     </div>
                   </div>
 
@@ -310,10 +377,12 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                 <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">
                   Compare Accommodations
                 </span>
+
                 <h3 className="text-3xl font-light font-editorial text-neutral-900 mt-1">
                   Explore Other Rooms & Suites
                 </h3>
               </div>
+
               <Link
                 href="/#rooms"
                 className="text-xs uppercase tracking-widest font-semibold text-[#1B4332] hover:text-emerald-700 flex items-center gap-1.5"
@@ -337,6 +406,7 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                       fill
                       className="object-cover group-hover:scale-105 transition duration-500"
                     />
+
                     <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-xs text-white text-[10px] font-mono px-2 py-0.5 rounded-full">
                       ₹{other.rate.toLocaleString("en-IN")}/n
                     </div>
@@ -347,14 +417,19 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
                       <span className="text-[10px] uppercase tracking-wider text-emerald-800 font-semibold block mb-1">
                         {other.view}
                       </span>
+
                       <h4 className="font-editorial text-lg font-bold text-neutral-900 mb-1 group-hover:text-emerald-800 transition">
                         {other.name}
                       </h4>
-                      <p className="text-xs text-neutral-500 line-clamp-2">{other.shortDescription}</p>
+
+                      <p className="text-xs text-neutral-500 line-clamp-2">
+                        {other.shortDescription}
+                      </p>
                     </div>
 
                     <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs font-semibold text-emerald-800">
                       <span>View Details</span>
+
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
                     </div>
                   </div>
@@ -368,12 +443,19 @@ export default function RoomDetailView({ room }: RoomDetailViewProps) {
       {/* Floating Mobile Bottom Booking Bar */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200 p-4 flex items-center justify-between shadow-2xl">
         <div>
-          <span className="text-[10px] text-neutral-500 uppercase tracking-wider block">Room Rate</span>
+          <span className="text-[10px] text-neutral-500 uppercase tracking-wider block">
+            Room Rate
+          </span>
+
           <span className="text-xl font-bold font-mono text-[#1B4332]">
             ₹{room.rate.toLocaleString("en-IN")}
           </span>
-          <span className="text-[10px] text-neutral-400 ml-1">/ night</span>
+
+          <span className="text-[10px] text-neutral-400 ml-1">
+            / night
+          </span>
         </div>
+
         <button
           onClick={() => setBookingModalOpen(true)}
           className="px-6 py-2.5 bg-[#E05332] text-white text-xs uppercase tracking-widest font-semibold rounded-full shadow-md cursor-pointer"

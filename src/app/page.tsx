@@ -1,9 +1,10 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FloatingBookingForm from "@/components/booking/FloatingBookingForm";
@@ -19,11 +20,13 @@ import BanquetAndDining from "@/components/venues/BanquetAndDining";
 import HomePreviewGallery from "@/components/gallery/HomePreviewGallery";
 import FAQAccordion from "@/components/ui/FAQAccordion";
 import FinalCTA from "@/components/ui/FinalCTA";
+
 import { HOTEL_ROOMS } from "@/data/rooms";
 import { HOTEL_ASSETS } from "@/lib/assets";
 
 export default function Home() {
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
+
   const [bookingParams, setBookingParams] = useState<{
     roomSlug: string;
     name?: string;
@@ -35,35 +38,55 @@ export default function Home() {
     roomSlug: HOTEL_ROOMS[0].slug,
   });
 
-  const [heroFormSlug, setHeroFormSlug] = useState<string>(HOTEL_ROOMS[0].slug);
+  const [heroFormSlug, setHeroFormSlug] = useState<string>(
+    HOTEL_ROOMS[0].slug
+  );
+
   const [isFormHighlighted, setIsFormHighlighted] = useState(false);
 
+  // Scroll to Hero Booking Form
   const scrollToHeroForm = (slug?: string) => {
     if (slug) {
       setHeroFormSlug(slug);
     }
+
     const el = document.getElementById("hero-booking-form");
+
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+
       setIsFormHighlighted(true);
+
       setTimeout(() => {
         setIsFormHighlighted(false);
       }, 2000);
+
       setTimeout(() => {
-        const input = el.querySelector<HTMLInputElement>("input[name='name'], input[type='text']");
+        const input = el.querySelector<HTMLInputElement>(
+          "input[name='name'], input[type='text']"
+        );
+
         input?.focus({ preventScroll: true });
       }, 400);
     }
   };
 
+  // Handle Booking Form URL Hash
   useEffect(() => {
-    if (typeof window !== "undefined" && window.location.hash === "#hero-booking-form") {
+    if (
+      typeof window !== "undefined" &&
+      window.location.hash === "#hero-booking-form"
+    ) {
       setTimeout(() => {
         scrollToHeroForm();
       }, 300);
     }
   }, []);
 
+  // Handle Hero Booking Inquiry
   const handleHeroInquiry = (params: {
     roomSlug: string;
     name: string;
@@ -79,23 +102,27 @@ export default function Home() {
       bookingRef: params.bookingRef,
       isConfirmed: true,
     });
+
     setBookingModalOpen(true);
   };
 
+  // Open Booking Form
   const handleOpenBooking = (slug?: string) => {
     scrollToHeroForm(slug);
   };
 
-
   return (
     <div className="flex flex-col min-h-screen bg-[#FAF8F5] text-[#1C1E1B]">
-      {/* 1. Reusable Sticky Navbar */}
+
+      {/* 1. STICKY NAVBAR */}
       <Navbar onOpenBooking={() => handleOpenBooking()} />
 
       <main className="flex-1">
+
         {/* 2. HERO SECTION */}
         <section className="relative min-h-[92vh] lg:min-h-screen flex items-center justify-center pt-24 pb-16 lg:py-0 overflow-hidden">
-          {/* Large Cinematic Background Photograph */}
+
+          {/* Hero Background */}
           <Image
             src={HOTEL_ASSETS.exterior.heroPolished}
             alt="Hotel Ashoka Imperial & Banquet illuminated entrance in Manish Nagar, Nagpur"
@@ -104,36 +131,46 @@ export default function Home() {
             priority
           />
 
-          {/* Gentle cinematic gradient overlays that preserve photo brilliance while ensuring crisp text readability */}
+          {/* Cinematic Overlays */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />
+
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/30" />
 
-          {/* Hero Content Container */}
+          {/* Hero Content */}
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12">
+
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-              {/* Left Column: Editorial Headline & Storytelling */}
+
+              {/* Left Column */}
               <div className="lg:col-span-7 space-y-6 text-white max-w-2xl">
+
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 backdrop-blur-md text-amber-300 text-xs uppercase tracking-widest font-semibold">
                   <span>★★★ 3-Star Hotel & Banquet Destination</span>
                 </div>
 
                 <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold font-editorial tracking-tight leading-[1.05] drop-shadow-2xl text-white">
                   Hotel Ashoka Imperial <br className="hidden sm:inline" />
-                  <span className="italic font-bold text-[#E5D0B5]">& Banquet.</span>
+                  <span className="italic font-bold text-[#E5D0B5]">
+                    & Banquet.
+                  </span>
                 </h1>
 
                 <p className="text-base sm:text-xl text-neutral-100 font-medium leading-relaxed max-w-xl drop-shadow-md">
-                  Premier 3-star hospitality in Manish Nagar, Nagpur. Located just 10 minutes from Dr. Babasaheb Ambedkar International Airport with grand banquets and multi-cuisine dining.
+                  Premier 3-star hospitality in Manish Nagar, Nagpur. Located
+                  just 10 minutes from Dr. Babasaheb Ambedkar International
+                  Airport with grand banquets and multi-cuisine dining.
                 </p>
 
-                {/* CTAs */}
+                {/* Hero CTAs */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
+
                   <a
                     href="#rooms"
                     className="px-8 py-3.5 bg-[#E05332] hover:bg-[#C94324] text-white text-xs uppercase tracking-widest font-bold rounded-full shadow-xl transition-all duration-300 hover:scale-105"
                   >
                     Explore Rooms & Rates
                   </a>
+
                   <a
                     href="#banquets"
                     className="px-8 py-3.5 bg-white/20 hover:bg-white/30 border border-white/40 text-white text-xs uppercase tracking-widest font-bold rounded-full backdrop-blur-md transition-all duration-300 flex items-center gap-2"
@@ -141,26 +178,42 @@ export default function Home() {
                     <span>Grand Banquets</span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
+
                 </div>
 
-                {/* Direct Trust Badges */}
+                {/* Trust Badges */}
                 <div className="pt-3 hidden sm:flex flex-wrap items-center gap-3 text-xs text-neutral-200 font-medium">
-                  <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xs">10 Min from Airport</span>
-                  <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xs">24/7 Front Desk</span>
-                  <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xs">Grand Banquet & Rooftop</span>
+
+                  <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xs">
+                    10 Min from Airport
+                  </span>
+
+                  <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xs">
+                    24/7 Front Desk
+                  </span>
+
+                  <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xs">
+                    Grand Banquet & Rooftop
+                  </span>
+
                 </div>
+
               </div>
 
-              {/* Right Column: Floating Booking Form (Inspired by reference search card) */}
+              {/* Right Column: Booking Form */}
               <div className="lg:col-span-5 flex justify-center lg:justify-end">
+
                 <FloatingBookingForm
                   onSubmitInquiry={handleHeroInquiry}
                   selectedSlug={heroFormSlug}
                   onSlugChange={setHeroFormSlug}
                   isHighlighted={isFormHighlighted}
                 />
+
               </div>
+
             </div>
+
           </div>
         </section>
 
@@ -174,49 +227,106 @@ export default function Home() {
         <AmenitiesGrid />
 
         {/* 6. ROOMS SECTION */}
-        <section id="rooms" className="py-24 lg:py-32 bg-[#FAF8F5]">
+        <section
+          id="rooms"
+          className="py-24 lg:py-32 bg-[#FAF8F5]"
+        >
+
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            {/* Section Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+
+              {/* Heading */}
               <div className="space-y-3 max-w-2xl">
+
                 <span className="text-xs uppercase tracking-[0.25em] text-[#B89258] font-bold">
                   Accommodations & Suites
                 </span>
+
                 <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-editorial text-neutral-900 leading-tight">
                   Find Your Perfect Stay.
                 </h2>
+
                 <p className="text-base text-neutral-700 font-medium leading-relaxed">
-                  Five transparent room categories designed for restorative, unhurried rest.
+                  Five transparent room categories designed for restorative,
+                  unhurried rest.
                 </p>
+
               </div>
 
-              <div className="text-right shrink-0 bg-white p-3.5 rounded-2xl border border-[#E7E2DA] shadow-xs">
-                <span className="text-xs font-mono text-neutral-500 block font-semibold">Official Room Rates</span>
-                <span className="text-xs text-[#1B4332] font-bold">Extra Person: ₹400 · Tax Applicable</span>
+              {/* Official Additional Charges */}
+              <div className="shrink-0 bg-white p-4 sm:p-5 rounded-2xl border border-[#E7E2DA] shadow-xs w-full md:w-auto md:min-w-[290px]">
+
+                <span className="text-xs font-mono text-neutral-500 block font-semibold mb-3 uppercase tracking-wider">
+                  Official Additional Charges
+                </span>
+
+                <div className="space-y-3 text-xs font-semibold text-[#1B4332]">
+
+                  {/* <div className="flex justify-between items-center gap-8">
+                    <span>Extra Person</span>
+                    <span className="font-bold whitespace-nowrap">
+                      ₹400
+                    </span>
+                  </div> */}
+
+                  <div className="flex justify-between items-center gap-8">
+                    <span>Extra Mattress</span>
+                    <span className="font-bold whitespace-nowrap">
+                      ₹700
+                    </span>
+                  </div>
+
+                  <div className="flex justify-between items-center gap-8">
+                    <span>Extra Mattress with Bed</span>
+                    <span className="font-bold whitespace-nowrap">
+                      ₹1,200
+                    </span>
+                  </div>
+
+                </div>
+
+                <p className="text-[10px] text-neutral-500 mt-4 pt-3 border-t border-[#E7E2DA]">
+                  Taxes applicable as per hotel policy.
+                </p>
+
               </div>
+
             </div>
 
-            {/* Immersive Room Tiles */}
+            {/* Room Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
               {HOTEL_ROOMS.map((room) => (
-                <RoomCard key={room.slug} room={room} />
+                <RoomCard
+                  key={room.slug}
+                  room={room}
+                />
               ))}
+
             </div>
+
           </div>
         </section>
 
-        {/* 8. FULL-SCREEN IMAGE SCROLL EXPERIENCE */}
+        {/* 7. FULL-SCREEN IMAGE SCROLL EXPERIENCE */}
         <FullScreenImageScroll />
 
-        {/* 9. HOTEL EXPERIENCE / STORY SECTION */}
+        {/* 8. HOTEL EXPERIENCE / STORY SECTION */}
         <HotelStory />
 
-        {/* 10. TESTIMONIALS */}
+        {/* 9. TESTIMONIALS */}
         <Testimonials />
 
-        {/* 11. BANQUET HALL & DINING VENUES */}
-        <BanquetAndDining onOpenBooking={(slug) => handleOpenBooking(slug || "grand-banquet-hall")} />
+        {/* 10. BANQUET HALL & DINING VENUES */}
+        <BanquetAndDining
+          onOpenBooking={(slug) =>
+            handleOpenBooking(slug || "grand-banquet-hall")
+          }
+        />
 
-        {/* Interactive Preview Gallery with Full Lightbox & Category Filters */}
+        {/* 11. HOME PREVIEW GALLERY */}
         <HomePreviewGallery onOpenBooking={handleOpenBooking} />
 
         {/* 12. FAQ ACCORDION */}
@@ -224,12 +334,13 @@ export default function Home() {
 
         {/* 13. FINAL BOOKING CTA */}
         <FinalCTA onOpenBooking={() => handleOpenBooking()} />
+
       </main>
 
-      {/* 14. REUSABLE FOOTER */}
+      {/* 14. FOOTER */}
       <Footer />
 
-      {/* Interactive Booking Modal */}
+      {/* 15. BOOKING MODAL */}
       <BookingModal
         isOpen={bookingModalOpen}
         onClose={() => setBookingModalOpen(false)}
@@ -240,6 +351,7 @@ export default function Home() {
         initialBookingRef={bookingParams.bookingRef}
         initialSubmitted={bookingParams.isConfirmed}
       />
+
     </div>
   );
 }
