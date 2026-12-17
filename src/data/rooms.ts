@@ -122,25 +122,21 @@ export const HOTEL_ROOMS: RoomType[] = [
       { name: "Tea & Coffee Kettle", icon: "coffee" },
       { name: "24/7 Room Service", icon: "bell" },
     ],
-    primaryImage: "/assets/ashoka/rooms/deluxe1.jpg",
-    gallery: [
-      {
-        src: "/assets/ashoka/rooms/deluxe1.jpg",
-        caption: "King-size bed with custom headboard lighting",
-      },
-      {
-        src: "/assets/ashoka/rooms/deluxe.jpg", 
-        caption: "Wide view showing full room floorplan and accent rug",
-      },
-      {
-        src: "/assets/ashoka/rooms/img_2570.jpg",
-        caption: "Sleek bathroom with frosted glass shower enclosure",
-      },
-      // {
-      //   src: "/assets/ashoka/rooms/img_2569.jpg",
-      //   caption: "Entertainment wall with flat-screen television & luggage bench",
-      // },
-    ],
+    primaryImage: "/assets/ashoka/rooms/deluxe1.JPG",
+gallery: [
+  {
+    src: "/assets/ashoka/rooms/deluxe1.JPG",
+    caption: "King-size bed with custom headboard lighting",
+  },
+  {
+    src: "/assets/ashoka/rooms/deluxe.JPG",
+    caption: "Wide view showing full room floorplan and accent rug",
+  },
+  {
+    src: "/assets/ashoka/rooms/img_2570.jpg",
+    caption: "Sleek bathroom with frosted glass shower enclosure",
+  },
+],
   },
   {
     slug: "executive-room",
