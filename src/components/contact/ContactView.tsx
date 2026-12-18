@@ -116,19 +116,19 @@ export default function ContactView() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#141815] via-black/50 to-black/30" />
 
           <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-white">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#E5D0B5] mb-3 font-medium">
+            {/* <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#E5D0B5] mb-3 font-medium">
               <Link href="/" className="hover:text-white transition">
                 Home
               </Link>
               <span>/</span>
               <span className="text-white/80">Contact & Location</span>
-            </div>
+            </div> */}
 
             <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/60 border border-emerald-400/30 text-[11px] font-semibold uppercase tracking-wider text-emerald-200 backdrop-blur-xs">
+              {/* <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/60 border border-emerald-400/30 text-[11px] font-semibold uppercase tracking-wider text-emerald-200 backdrop-blur-xs">
                 <Sparkles className="w-3 h-3 text-[#C5A880]" />
                 <span>24/7 Front Desk & Direct Reservations</span>
-              </div>
+              </div> */}
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-sans tracking-tight text-white leading-tight">
                 Connect with Ashoka Imperial
