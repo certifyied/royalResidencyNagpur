@@ -1,13 +1,7 @@
-import type { Metadata } from "next";
-import { Montserrat, Playfair_Display } from "next/font/google";
-import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-editorial",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
-  display: "swap",
-});
+import type { Metadata } from "next";
+import { Montserrat } from "next/font/google";
+import "./globals.css";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -33,11 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body
-        className={`${playfair.variable} ${montserrat.variable} antialiased min-h-screen bg-[#FAF8F5] text-[#1C1E1B] font-sans selection:bg-emerald-800 selection:text-white`}
-      >
-        {children}
-      </body>
+      <body className={`${montserrat.variable} antialiased min-h-screen bg-[#FAF8F5] text-[#1C1E1B] font-sans selection:bg-emerald-800 selection:text-white`}>
+  {children}
+</body>
     </html>
   );
 }

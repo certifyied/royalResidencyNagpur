@@ -210,7 +210,7 @@ export default function RoomsIndexView() {
                 </div>
 
                 {/* Card Action Buttons */}
-                <div className="p-6 pt-0 flex items-center gap-3">
+                <div className="p-6 pt-0 flex items-center gap-">
                   <button
                     onClick={() => handleOpenBooking(room.slug)}
                     className="flex-1 py-3 rounded-full bg-[#1B4332] hover:bg-[#143326] text-white text-xs font-bold transition shadow-sm cursor-pointer text-center"

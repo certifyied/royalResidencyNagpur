@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -11,20 +12,24 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-editorial: var(--font-editorial), 'Playfair Display', Georgia, serif;
   --font-sans: var(--font-montserrat), 'Montserrat', system-ui, -apple-system, sans-serif;
   --font-mono: monospace;
+}
+
+html,
+body {
+  font-family: var(--font-montserrat), 'Montserrat', Arial, sans-serif !important;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
   overflow-x: hidden;
 }
 
-.font-editorial {
-  font-family: var(--font-editorial), 'Playfair Display', Georgia, serif;
+/* Force Montserrat throughout the entire website */
+body * {
+  font-family: var(--font-montserrat), 'Montserrat', Arial, sans-serif !important;
 }
 
 /* Custom continuous marquee animation */
@@ -64,10 +69,11 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
-/* Hide default scrollbars for smooth galleries while preserving touch/trackpad scroll */
+/* Hide default scrollbars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
