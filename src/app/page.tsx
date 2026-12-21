@@ -144,9 +144,9 @@ export default function Home() {
               {/* Left Column */}
               <div className="lg:col-span-7 space-y-6 text-white max-w-2xl">
 
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 backdrop-blur-md text-amber-300 text-xs uppercase tracking-widest font-semibold">
+                {/* <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 backdrop-blur-md text-amber-300 text-xs uppercase tracking-widest font-semibold">
                   <span>★★★ 3-Star Hotel & Banquet Destination</span>
-                </div>
+                </div> */}
 
                 <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold font-editorial tracking-tight leading-[1.05] drop-shadow-2xl text-white">
                   Hotel Ashoka Imperial <br className="hidden sm:inline" />
