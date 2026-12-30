@@ -16,7 +16,7 @@ export const HOTEL_ASSETS = {
   },
   exterior: {
     heroPolished: "/assets/ashoka/events/2022/dsc05551.jpg",
-    heroExteriorDay: "/assets/ashoka/events/2026/eh2a0004.jpg",
+    heroExteriorDay: "/assets/ashoka/events/2026/hotelfront.png", 
     receptionFountain: "/assets/ashoka/events/2026/eh2a0018.jpg",
     buildingFacadeNight: "/assets/ashoka/events/2022/dsc05551.jpg",
     buildingNightWide: "/assets/ashoka/events/2022/dsc05551.jpg",

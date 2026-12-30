@@ -122,7 +122,7 @@ export const HOTEL_ROOMS: RoomType[] = [
       { name: "Tea & Coffee Kettle", icon: "coffee" },
       { name: "24/7 Room Service", icon: "bell" },
     ],
-    primaryImage: "/assets/ashoka/rooms/deluxe1.JPG",
+    primaryImage: "/assets/ashoka/rooms/deluxe1.JPG", 
 gallery: [
   {
     src: "/assets/ashoka/rooms/deluxe1.JPG",

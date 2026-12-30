@@ -122,14 +122,15 @@ export default function Home() {
         {/* 2. HERO SECTION */}
         <section className="relative min-h-[92vh] lg:min-h-screen flex items-center justify-center pt-24 pb-16 lg:py-0 overflow-hidden">
 
-          {/* Hero Background */}
-          <Image
-            src={HOTEL_ASSETS.exterior.heroPolished}
-            alt="Hotel Ashoka Imperial & Banquet illuminated entrance in Manish Nagar, Nagpur"
-            fill
-            className="object-cover brightness-95 scale-102"
-            priority
-          />
+         {/* Hero Background */}
+<Image
+  src={HOTEL_ASSETS.exterior.heroPolished}
+  alt="Hotel Ashoka Imperial & Banquet illuminated entrance in Manish Nagar, Nagpur"
+  fill
+  sizes="100vw"
+  className="object-cover brightness-95 scale-102"
+  priority
+/>
 
           {/* Cinematic Overlays */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />

@@ -15,7 +15,7 @@ export const NEARBY_ATTRACTIONS: Attraction[] = [
     description:
       "Rapid connectivity for transit guests, domestic flyers, and business delegates traveling to and from Nagpur.",
     category: "Transit & Air Travel",
-    image: "/assets/exterior/hotel-exterior-day.jpeg",
+    image: "/assets/exterior/hotel-exterior-day].jpeg",
   },
   {
     id: "deekshabhoomi",
