@@ -107,7 +107,7 @@ export default function BanquetsView() {
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-semibold transition"
             >
               <Phone className="w-4 h-4 text-[#E3C598]" />
-              <span>Banquet Hotline: +91 84708 04805</span>
+              <span>Banquet Hotline: +91 70303 10123</span>
             </a>
           </div>
         </div>

@@ -111,11 +111,11 @@ export default function Footer() {
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-[#C5A880] shrink-0" />
                 <div className="flex flex-col text-xs">
-                  <a href="tel:+918734863628" className="hover:text-white transition-colors font-medium">
-                    +91 87348 63628 (Front Desk)
+                  <a href="tel:+917030310123" className="hover:text-white transition-colors font-medium">
+                    +91 70303 10123 (Front Desk)
                   </a>
-                  <a href="tel:+918470804805" className="hover:text-white transition-colors text-neutral-400">
-                    +91 84708 04805 (Banquet Desk)
+                  <a href="tel:+917030310123" className="hover:text-white transition-colors text-neutral-400">
+                    +91 70303 10123 (Banquet Desk)
                   </a>
                 </div>
               </li>

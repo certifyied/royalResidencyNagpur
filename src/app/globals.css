@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 
 :root {
@@ -12,13 +11,15 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-montserrat), 'Montserrat', system-ui, -apple-system, sans-serif;
   --font-mono: monospace;
 }
 
+/* Default website font */
 html,
 body {
-  font-family: var(--font-montserrat), 'Montserrat', Arial, sans-serif !important;
+  font-family: var(--font-montserrat), 'Montserrat', Arial, sans-serif;
 }
 
 body {
@@ -27,16 +28,12 @@ body {
   overflow-x: hidden;
 }
 
-/* Force Montserrat throughout the entire website */
-body * {
-  font-family: var(--font-montserrat), 'Montserrat', Arial, sans-serif !important;
-}
-
 /* Custom continuous marquee animation */
 @keyframes marquee {
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -54,7 +51,8 @@ body * {
 
 /* Subtle image zoom transition */
 .image-zoom-subtle {
-  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1),
+    filter 0.5s ease;
 }
 
 .image-zoom-subtle:hover {

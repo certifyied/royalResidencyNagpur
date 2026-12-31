@@ -313,10 +313,10 @@ export default function GalleryView() {
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-semibold transition"
                 >
                   <Phone className="w-4 h-4 text-[#E3C598]" />
-                  <span>Call Banquet: +91 84708 04805</span>
+                  <span>Call Banquet: +91 70303 10123</span>
                 </a>
                 <a
-                  href="https://wa.me/918734863628?text=Hello%20Hotel%20Ashoka%20Imperial,%20I%20am%20interested%20in%20banquet%20and%20room%20booking"
+                  href="https://wa.me/917030310123?text=Hello%20Hotel%20Ashoka%20Imperial,%20I%20am%20interested%20in%20banquet%20and%20room%20booking"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold transition"

@@ -21,7 +21,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     id: "faq-banquet",
     question: "How do I book the Banquet Hall or Rooftop Venue?",
     answer:
-      "Our Grand Ashoka Banquet Hall accommodates 50 to 250+ guests for weddings, engagements, birthday parties, and corporate seminars. Call our dedicated Banquet Desk at +91 84708 04805 or submit an inquiry online.",
+      "Our Grand Ashoka Banquet Hall accommodates 50 to 250+ guests for weddings, engagements, birthday parties, and corporate seminars. Call our dedicated Banquet Desk at +91 70303 10123 or submit an inquiry online.",
   },
   {
     id: "faq-dining",
@@ -45,6 +45,6 @@ export const FAQ_ITEMS: FAQItem[] = [
     id: "faq-modify",
     question: "How can I book or contact the front desk directly?",
     answer:
-      "You can contact our 24/7 reception via phone or WhatsApp at +91 87348 63628 or +91 84708 04805 for instant bookings, inquiries, and airport pickup requests.",
+      "You can contact our 24/7 reception via phone or WhatsApp at +91 70303 10123 for instant bookings and inquiries.",
   },
 ];

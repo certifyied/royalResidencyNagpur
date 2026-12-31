@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -30,10 +29,17 @@ export default function RoomCard({ room }: RoomCardProps) {
 
         {/* Rate Tag */}
         <div className="absolute top-4 left-4 z-10">
-          <div className="bg-[#0D1E16]/90 backdrop-blur-md border border-white/25 px-3.5 py-1.5 rounded-full text-white text-xs font-bold shadow-md">
-            ₹{room.rate.toLocaleString("en-IN")}
+          <div className="bg-[#0D1E16]/90 backdrop-blur-md border border-white/25 px-3.5 py-1.5 rounded-full text-white text-xs font-bold shadow-md flex items-baseline gap-1 whitespace-nowrap">
+            <span>
+              ₹{room.rate.toLocaleString("en-IN")}
+            </span>
+
+            <span className="text-[10px] text-white font-semibold">
+              + GST
+            </span>
+
             <span className="text-[10px] text-neutral-300 font-normal">
-              {" "}/ night
+              / night
             </span>
           </div>
         </div>
@@ -56,7 +62,13 @@ export default function RoomCard({ room }: RoomCardProps) {
 
             <span className="text-neutral-300">•</span>
 
-            <span className={room.airConditioned ? "text-emerald-800" : "text-amber-800"}>
+            <span
+              className={
+                room.airConditioned
+                  ? "text-emerald-800"
+                  : "text-amber-800"
+              }
+            >
               {room.airConditioned ? "Climate A/C" : "Non-A/C"}
             </span>
 
@@ -88,34 +100,42 @@ export default function RoomCard({ room }: RoomCardProps) {
                 className="inline-flex items-center gap-1 text-[11px] font-medium bg-[#F5F2EC] text-neutral-800 px-2.5 py-1 rounded-md border border-[#E8E2D8]"
               >
                 <Check className="w-3 h-3 text-[#1B4332] stroke-[2.5]" />
-                <span className="truncate max-w-[220px]">{highlight}</span>
+
+                <span className="truncate max-w-[220px]">
+                  {highlight}
+                </span>
               </span>
             ))}
           </div>
         </div>
 
         {/* Card Footer */}
-        <div className="pt-5 mt-4 border-t border-neutral-150 flex items-center justify-between">
+        <div className="pt-5 mt-4 border-t border-neutral-150 flex flex-wrap items-center justify-between gap-3">
           <div>
             <span className="text-[10px] uppercase tracking-wider text-neutral-500 font-bold block">
               Room Rate
             </span>
 
-            {/* Price - Normal Sans-Serif Font */}
-            <div className="flex items-baseline gap-1">
+            {/* Room Price + GST */}
+            <div className="flex flex-wrap items-baseline gap-1">
               <span className="!font-sans text-2xl font-semibold tracking-normal text-[#1B4332]">
                 ₹{room.rate.toLocaleString("en-IN")}
               </span>
 
-              <span className="!font-sans text-xs text-neutral-500 font-medium">
+              <span className="!font-sans text-xs font-semibold text-[#1B4332] whitespace-nowrap">
+                + GST
+              </span>
+
+              <span className="!font-sans text-xs text-neutral-500 font-medium whitespace-nowrap">
                 / night
               </span>
             </div>
           </div>
 
           {/* CTA */}
-          <div className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1B4332] group-hover:bg-[#112F23] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-300 shadow-sm group-hover:shadow-md">
+          <div className="inline-flex shrink-0 items-center gap-2 px-4 py-2.5 bg-[#1B4332] group-hover:bg-[#112F23] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-300 shadow-sm group-hover:shadow-md">
             <span>View Details</span>
+
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </div>
         </div>

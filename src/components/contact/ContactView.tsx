@@ -168,14 +168,14 @@ export default function ContactView() {
                 </p>
 
                 <p className="text-xs text-[#1B4332] font-semibold pt-1">
-                  Banquet Hotline: +91 84708 04805
+                  Banquet Hotline: +91 70303 10123
                 </p>
               </div>
 
               {/* Call and WhatsApp Buttons */}
               <div className="grid grid-cols-2 gap-3 pt-4 mt-auto border-t border-neutral-100">
                 <a
-                  href="tel:+918734863628"
+                  href="tel:+917030310123"
                   className="w-full h-11 px-4 bg-[#1B4332] hover:bg-emerald-900 text-white rounded-xl text-xs font-semibold text-center transition inline-flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   <PhoneCall className="w-3.5 h-3.5 shrink-0" />
@@ -183,7 +183,7 @@ export default function ContactView() {
                 </a>
 
                 <a
-                  href="https://wa.me/918734863628"
+                  href="https://wa.me/917030310123"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full h-11 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold text-center transition inline-flex items-center justify-center gap-2 whitespace-nowrap"
@@ -242,10 +242,10 @@ export default function ContactView() {
                     <p className="text-[11px] text-neutral-500 mt-1 font-normal">
                       Need an immediate answer? Call our 24/7 reception desk at{" "}
                       <a
-                        href="tel:+918734863628"
+                        href="tel:+91 7030310123"
                         className="font-bold text-[#1B4332] underline"
                       >
-                        +91 87348 63628
+                        +91 7030310123
                       </a>
                       .
                     </p>

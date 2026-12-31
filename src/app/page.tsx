@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { Manrope } from "next/font/google";
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -23,6 +23,16 @@ import FinalCTA from "@/components/ui/FinalCTA";
 
 import { HOTEL_ROOMS } from "@/data/rooms";
 import { HOTEL_ASSETS } from "@/lib/assets";
+
+/* =========================================
+   MANROPE SEMIBOLD FONT
+========================================= */
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: "600",
+  display: "swap",
+});
 
 export default function Home() {
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
@@ -122,15 +132,15 @@ export default function Home() {
         {/* 2. HERO SECTION */}
         <section className="relative min-h-[92vh] lg:min-h-screen flex items-center justify-center pt-24 pb-16 lg:py-0 overflow-hidden">
 
-         {/* Hero Background */}
-<Image
-  src={HOTEL_ASSETS.exterior.heroPolished}
-  alt="Hotel Ashoka Imperial & Banquet illuminated entrance in Manish Nagar, Nagpur"
-  fill
-  sizes="100vw"
-  className="object-cover brightness-95 scale-102"
-  priority
-/>
+          {/* Hero Background */}
+          <Image
+            src={HOTEL_ASSETS.exterior.heroPolished}
+            alt="Hotel Ashoka Imperial & Banquet illuminated entrance in Manish Nagar, Nagpur"
+            fill
+            sizes="100vw"
+            className="object-cover brightness-95 scale-102"
+            priority
+          />
 
           {/* Cinematic Overlays */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />
@@ -145,13 +155,14 @@ export default function Home() {
               {/* Left Column */}
               <div className="lg:col-span-7 space-y-6 text-white max-w-2xl">
 
-                {/* <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 backdrop-blur-md text-amber-300 text-xs uppercase tracking-widest font-semibold">
-                  <span>★★★ 3-Star Hotel & Banquet Destination</span>
-                </div> */}
+                {/* Hero Heading - Manrope SemiBold */}
+                <h1
+                  className={`${manrope.className} text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] drop-shadow-2xl text-white`}
+                >
+                  Hotel Ashoka Imperial{" "}
+                  <br className="hidden sm:inline" />
 
-                <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold font-editorial tracking-tight leading-[1.05] drop-shadow-2xl text-white">
-                  Hotel Ashoka Imperial <br className="hidden sm:inline" />
-                  <span className="italic font-bold text-[#E5D0B5]">
+                  <span className="font-semibold text-[#E5D0B5]">
                     & Banquet.
                   </span>
                 </h1>
@@ -216,6 +227,7 @@ export default function Home() {
             </div>
 
           </div>
+
         </section>
 
         {/* 3. MARQUEE / BRAND STRIP */}
@@ -265,25 +277,24 @@ export default function Home() {
 
                 <div className="space-y-3 text-xs font-semibold text-[#1B4332]">
 
-                  {/* <div className="flex justify-between items-center gap-8">
-                    <span>Extra Person</span>
-                    <span className="font-bold whitespace-nowrap">
-                      ₹400
-                    </span>
-                  </div> */}
-
                   <div className="flex justify-between items-center gap-8">
+
                     <span>Extra Mattress</span>
+
                     <span className="font-bold whitespace-nowrap">
                       ₹700
                     </span>
+
                   </div>
 
                   <div className="flex justify-between items-center gap-8">
+
                     <span>Extra Mattress with Bed</span>
+
                     <span className="font-bold whitespace-nowrap">
                       ₹1,200
                     </span>
+
                   </div>
 
                 </div>
@@ -309,6 +320,7 @@ export default function Home() {
             </div>
 
           </div>
+
         </section>
 
         {/* 7. FULL-SCREEN IMAGE SCROLL EXPERIENCE */}
@@ -353,6 +365,6 @@ export default function Home() {
         initialSubmitted={bookingParams.isConfirmed}
       />
 
-    </div>
+    </div>   
   );
 }
